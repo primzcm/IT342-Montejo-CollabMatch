@@ -4,14 +4,15 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import edu.cit.montejo.collabmatch.mobile.data.model.AuthMode
-import edu.cit.montejo.collabmatch.mobile.data.model.Project
-import edu.cit.montejo.collabmatch.mobile.data.model.SampleProjects
-import edu.cit.montejo.collabmatch.mobile.data.network.NetworkModule
-import edu.cit.montejo.collabmatch.mobile.data.network.UserDto
-import edu.cit.montejo.collabmatch.mobile.data.repository.AuthRepository
-import edu.cit.montejo.collabmatch.mobile.data.repository.RepositoryResult
-import edu.cit.montejo.collabmatch.mobile.data.session.SessionManager
+import edu.cit.montejo.collabmatch.mobile.features.auth.data.AuthMode
+import edu.cit.montejo.collabmatch.mobile.features.projects.data.Project
+import edu.cit.montejo.collabmatch.mobile.features.projects.data.SampleProjects
+import edu.cit.montejo.collabmatch.mobile.features.projects.data.filterProjects
+import edu.cit.montejo.collabmatch.mobile.shared.network.NetworkModule
+import edu.cit.montejo.collabmatch.mobile.shared.network.UserDto
+import edu.cit.montejo.collabmatch.mobile.features.auth.data.AuthRepository
+import edu.cit.montejo.collabmatch.mobile.features.auth.data.RepositoryResult
+import edu.cit.montejo.collabmatch.mobile.shared.session.SessionManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -35,13 +36,7 @@ data class CollabMatchUiState(
 ) {
     val filteredProjects: List<Project>
         get() {
-            if (searchQuery.isBlank()) return featuredProjects
-            val query = searchQuery.trim().lowercase()
-            return featuredProjects.filter { project ->
-                project.title.lowercase().contains(query) ||
-                    project.summary.lowercase().contains(query) ||
-                    project.skills.any { it.lowercase().contains(query) }
-            }
+            return filterProjects(featuredProjects, searchQuery)
         }
 }
 

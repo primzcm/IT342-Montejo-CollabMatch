@@ -1,9 +1,9 @@
 import { Navigate, Route, Routes } from "react-router-dom";
-import LandingPage from "./pages/LandingPage";
-import LoginPage from "./pages/LoginPage";
-import RegisterPage from "./pages/RegisterPage";
-import DashboardPage from "./pages/DashboardPage";
-import ProtectedRoute from "./components/ProtectedRoute";
+import ProtectedRoute from "./features/auth/ProtectedRoute";
+import LoginPage from "./features/auth/LoginPage";
+import RegisterPage from "./features/auth/RegisterPage";
+import LandingPage from "./features/landing/LandingPage";
+import DashboardPage from "./features/projects/DashboardPage";
 
 function App() {
   return (

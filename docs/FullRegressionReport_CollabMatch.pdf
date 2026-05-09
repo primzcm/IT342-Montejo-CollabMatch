@@ -1,0 +1,207 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 3399 >>
+stream
+BT
+/F1 10 Tf
+50 780 Td
+14 TL
+(Full Regression Report - CollabMatch) Tj
+T*
+(Full Regression Test Report - CollabMatch) Tj
+T*
+(Prepared on May 9, 2026. Branch: Slicing.) Tj
+T*
+(Project Information) Tj
+T*
+(Project | CollabMatch) Tj
+T*
+(Platforms | Spring Boot backend, React/Vite web frontend, Android Kotlin mobile app) Tj
+T*
+(Activity | Vertical Slice Architecture refactor, software test planning, and full regression) Tj
+T*
+(validation) Tj
+T*
+(Repository Scope | GitHub push and repository-link submission are intentionally excluded per) Tj
+T*
+(instruction.) Tj
+T*
+(Refactoring Summary) Tj
+T*
+(The project was reorganized by feature/module while preserving existing REST endpoints, DTO) Tj
+T*
+(payloads, UI routes, and mobile screens.) Tj
+T*
+(- Backend packages now group auth, projects, and users under features/* , with shared API) Tj
+T*
+(wrappers, exceptions, and web config under shared/* .) Tj
+T*
+(- Web pages and API functions now live under src/features/auth , src/features/projects ,) Tj
+T*
+(src/features/users , and src/features/landing , with common HTTP code under src/shared/api .) Tj
+T*
+(- Mobile auth/profile, project data/cards/search, home, and community screens now live under) Tj
+T*
+(feature packages, with networking, session, and reusable feedback UI under shared packages.) Tj
+T*
+(Updated Project Structure) Tj
+T*
+(backend/src/main/java/.../collabmatch) Tj
+T*
+(features/auth/{api,application,domain,dto,repository,security}) Tj
+T*
+(features/projects/{api,application,domain,dto,repository}) Tj
+T*
+(features/users/{api,domain,dto,repository} shared/{api,config,exception} web/src features/auth) Tj
+T*
+(features/landing features/projects features/users shared/api) Tj
+T*
+(mobile/app/src/main/java/.../mobile features/auth/{data,ui} features/projects/{data,ui}) Tj
+T*
+(features/home/ui features/search/ui features/community/ui) Tj
+T*
+(shared/{network,session,ui/components} ui/{CollabMatchApp,CollabMatchViewModel,theme}) Tj
+T*
+(Test Plan Documentation) Tj
+T*
+(ID | Functional Requirement | Coverage | Evidence) Tj
+T*
+(FR-01 | User registration | Backend, Web, Mobile | AuthServiceTest, manual procedure) Tj
+T*
+(FR-02 | User login | Backend, Web, Mobile | AuthServiceTest, manual procedure) Tj
+T*
+(FR-03 | User logout | Backend, Web, Mobile | Manual regression procedure) Tj
+T*
+(FR-04 | Current profile lookup | Backend, Web, Mobile | Manual regression procedure) Tj
+T*
+(FR-05 | Protected dashboard/profile access | Web, Mobile | Manual regression procedure) Tj
+T*
+(FR-06 | Project listing | Backend, Web | ProjectServiceTest, manual procedure) Tj
+T*
+(FR-07 | Project creation | Backend, Web | ProjectServiceTest) Tj
+T*
+(FR-08 | Join project request | Backend, Web | ProjectServiceTest) Tj
+T*
+(FR-09 | Duplicate/invalid join blocking | Backend | ProjectServiceTest) Tj
+T*
+(FR-10 | Web project presentation/filter support | Web | projectPresentation.test.js) Tj
+T*
+(FR-11 | Mobile project search filtering | Mobile | ProjectFiltersTest added; SDK missing) Tj
+T*
+(blocked execution) Tj
+T*
+(FR-12 | Consistent API error handling | Backend, Web, Mobile | Manual regression procedure) Tj
+T*
+(Automated Test Evidence) Tj
+T*
+(Platform | Command | Result) Tj
+T*
+(Backend | cd backend && sh ./mvnw test | PASS. 6 tests, 0 failures, 0 errors.) Tj
+T*
+(Web | cd web && npm test | PASS. 3 tests, 0 failures.) Tj
+T*
+(Web | cd web && npm run build | PASS. Vite production build completed.) Tj
+ET
+endstream
+endobj
+3 0 obj
+<< /Length 2136 >>
+stream
+BT
+/F1 10 Tf
+50 780 Td
+14 TL
+(Mobile | cd mobile && sh ./gradlew testDebugUnitTest | BLOCKED. Android SDK is not configured) Tj
+T*
+(on this machine.) Tj
+T*
+(Regression Test Results) Tj
+T*
+(Area | Status | Result Notes) Tj
+T*
+(Backend compile and unit regression | PASS | Refactored packages compile and service behavior) Tj
+T*
+(tests pass.) Tj
+T*
+(Web unit regression | PASS | Project presentation helper behavior is stable.) Tj
+T*
+(Web production build | PASS | Feature-folder imports resolve under Vite.) Tj
+T*
+(Mobile source refactor | PARTIAL | Feature packages and project filter test added. Automated) Tj
+T*
+(execution requires Android SDK configuration.) Tj
+T*
+(Issues Found) Tj
+T*
+(Issue | Impact | Status) Tj
+T*
+(Maven and Gradle wrapper scripts were not executable. | Initial commands failed with permission) Tj
+T*
+(denied. | Worked around by running wrappers through sh .) Tj
+T*
+(Web dependencies were not installed. | vite command was missing. | Resolved by running npm ci .) Tj
+T*
+(Mockito inline mock maker could not self-attach to the current JDK. | Backend tests initially) Tj
+T*
+(failed before executing assertions. | Resolved by configuring Mockito subclass mock maker in) Tj
+T*
+(test resources.) Tj
+T*
+(Mobile Android SDK is not configured. | Android unit tests cannot run on this machine. |) Tj
+T*
+(Documented as environment blocker; configure ANDROID_HOME or mobile/local.properties .) Tj
+T*
+(Fixes Applied) Tj
+T*
+(- Updated backend package declarations and imports after feature moves.) Tj
+T*
+(- Split web API functions into auth, users, and projects feature APIs.) Tj
+T*
+(- Extracted web project presentation helpers and mobile project filtering helper for automated) Tj
+T*
+(testing.) Tj
+T*
+(- Added backend, web, and mobile unit test files.) Tj
+T*
+(- Added root .gitignore entries for generated build/dependency directories.) Tj
+T*
+(Conclusion) Tj
+T*
+(The backend and web applications passed automated regression checks after the vertical slice) Tj
+T*
+(refactor. Mobile was refactored and covered by a new unit test, but the Android test task is) Tj
+T*
+(blocked until an Android SDK is configured locally.) Tj
+ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 2 0 R >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 3 0 R >>
+endobj
+6 0 obj
+<< /Type /Pages /Kids [4 0 R 5 0 R] /Count 2 >>
+endobj
+7 0 obj
+<< /Type /Catalog /Pages 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000003530 00000 n 
+0000005718 00000 n 
+0000005844 00000 n 
+0000005970 00000 n 
+0000006033 00000 n 
+trailer
+<< /Size 8 /Root 7 0 R >>
+startxref
+6082
+%%EOF

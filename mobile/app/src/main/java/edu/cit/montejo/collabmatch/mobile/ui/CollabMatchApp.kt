@@ -34,10 +34,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import edu.cit.montejo.collabmatch.mobile.ui.screens.CommunityScreen
-import edu.cit.montejo.collabmatch.mobile.ui.screens.HomeScreen
-import edu.cit.montejo.collabmatch.mobile.ui.screens.ProfileScreen
-import edu.cit.montejo.collabmatch.mobile.ui.screens.SearchScreen
+import edu.cit.montejo.collabmatch.mobile.features.community.ui.CommunityScreen
+import edu.cit.montejo.collabmatch.mobile.features.home.ui.HomeScreen
+import edu.cit.montejo.collabmatch.mobile.features.auth.ui.ProfileScreen
+import edu.cit.montejo.collabmatch.mobile.features.search.ui.SearchScreen
 
 private enum class Destination(
     val route: String,

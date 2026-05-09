@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Full Regression Report - CollabMatch</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; color: #111827; line-height: 1.45; margin: 36px; }
+    h1 { font-size: 26px; margin-bottom: 4px; }
+    h2 { font-size: 18px; margin-top: 28px; border-bottom: 1px solid #d1d5db; padding-bottom: 4px; }
+    h3 { font-size: 15px; margin-top: 18px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 11px; }
+    th, td { border: 1px solid #d1d5db; padding: 6px; vertical-align: top; }
+    th { background: #f3f4f6; text-align: left; }
+    code, pre { font-family: "SFMono-Regular", Consolas, monospace; }
+    pre { background: #f9fafb; border: 1px solid #d1d5db; padding: 10px; white-space: pre-wrap; }
+    .meta { color: #4b5563; margin-top: 0; }
+  </style>
+</head>
+<body>
+  <h1>Full Regression Test Report - CollabMatch</h1>
+  <p class="meta">Prepared on May 9, 2026. Branch: Slicing.</p>
+
+  <h2>Project Information</h2>
+  <table>
+    <tr><th>Project</th><td>CollabMatch</td></tr>
+    <tr><th>Platforms</th><td>Spring Boot backend, React/Vite web frontend, Android Kotlin mobile app</td></tr>
+    <tr><th>Activity</th><td>Vertical Slice Architecture refactor, software test planning, and full regression validation</td></tr>
+    <tr><th>Repository Scope</th><td>GitHub push and repository-link submission are intentionally excluded per instruction.</td></tr>
+  </table>
+
+  <h2>Refactoring Summary</h2>
+  <p>The project was reorganized by feature/module while preserving existing REST endpoints, DTO payloads, UI routes, and mobile screens.</p>
+  <ul>
+    <li>Backend packages now group auth, projects, and users under <code>features/*</code>, with shared API wrappers, exceptions, and web config under <code>shared/*</code>.</li>
+    <li>Web pages and API functions now live under <code>src/features/auth</code>, <code>src/features/projects</code>, <code>src/features/users</code>, and <code>src/features/landing</code>, with common HTTP code under <code>src/shared/api</code>.</li>
+    <li>Mobile auth/profile, project data/cards/search, home, and community screens now live under feature packages, with networking, session, and reusable feedback UI under shared packages.</li>
+  </ul>
+
+  <h2>Updated Project Structure</h2>
+  <pre>backend/src/main/java/.../collabmatch
+  features/auth/{api,application,domain,dto,repository,security}
+  features/projects/{api,application,domain,dto,repository}
+  features/users/{api,domain,dto,repository}
+  shared/{api,config,exception}
+
+web/src
+  features/auth
+  features/landing
+  features/projects
+  features/users
+  shared/api
+
+mobile/app/src/main/java/.../mobile
+  features/auth/{data,ui}
+  features/projects/{data,ui}
+  features/home/ui
+  features/search/ui
+  features/community/ui
+  shared/{network,session,ui/components}
+  ui/{CollabMatchApp,CollabMatchViewModel,theme}</pre>
+
+  <h2>Test Plan Documentation</h2>
+  <table>
+    <tr><th>ID</th><th>Functional Requirement</th><th>Coverage</th><th>Evidence</th></tr>
+    <tr><td>FR-01</td><td>User registration</td><td>Backend, Web, Mobile</td><td>AuthServiceTest, manual procedure</td></tr>
+    <tr><td>FR-02</td><td>User login</td><td>Backend, Web, Mobile</td><td>AuthServiceTest, manual procedure</td></tr>
+    <tr><td>FR-03</td><td>User logout</td><td>Backend, Web, Mobile</td><td>Manual regression procedure</td></tr>
+    <tr><td>FR-04</td><td>Current profile lookup</td><td>Backend, Web, Mobile</td><td>Manual regression procedure</td></tr>
+    <tr><td>FR-05</td><td>Protected dashboard/profile access</td><td>Web, Mobile</td><td>Manual regression procedure</td></tr>
+    <tr><td>FR-06</td><td>Project listing</td><td>Backend, Web</td><td>ProjectServiceTest, manual procedure</td></tr>
+    <tr><td>FR-07</td><td>Project creation</td><td>Backend, Web</td><td>ProjectServiceTest</td></tr>
+    <tr><td>FR-08</td><td>Join project request</td><td>Backend, Web</td><td>ProjectServiceTest</td></tr>
+    <tr><td>FR-09</td><td>Duplicate/invalid join blocking</td><td>Backend</td><td>ProjectServiceTest</td></tr>
+    <tr><td>FR-10</td><td>Web project presentation/filter support</td><td>Web</td><td>projectPresentation.test.js</td></tr>
+    <tr><td>FR-11</td><td>Mobile project search filtering</td><td>Mobile</td><td>ProjectFiltersTest added; SDK missing blocked execution</td></tr>
+    <tr><td>FR-12</td><td>Consistent API error handling</td><td>Backend, Web, Mobile</td><td>Manual regression procedure</td></tr>
+  </table>
+
+  <h2>Automated Test Evidence</h2>
+  <table>
+    <tr><th>Platform</th><th>Command</th><th>Result</th></tr>
+    <tr><td>Backend</td><td><code>cd backend &amp;&amp; sh ./mvnw test</code></td><td>PASS. 6 tests, 0 failures, 0 errors.</td></tr>
+    <tr><td>Web</td><td><code>cd web &amp;&amp; npm test</code></td><td>PASS. 3 tests, 0 failures.</td></tr>
+    <tr><td>Web</td><td><code>cd web &amp;&amp; npm run build</code></td><td>PASS. Vite production build completed.</td></tr>
+    <tr><td>Mobile</td><td><code>cd mobile &amp;&amp; sh ./gradlew testDebugUnitTest</code></td><td>BLOCKED. Android SDK is not configured on this machine.</td></tr>
+  </table>
+
+  <h2>Regression Test Results</h2>
+  <table>
+    <tr><th>Area</th><th>Status</th><th>Result Notes</th></tr>
+    <tr><td>Backend compile and unit regression</td><td>PASS</td><td>Refactored packages compile and service behavior tests pass.</td></tr>
+    <tr><td>Web unit regression</td><td>PASS</td><td>Project presentation helper behavior is stable.</td></tr>
+    <tr><td>Web production build</td><td>PASS</td><td>Feature-folder imports resolve under Vite.</td></tr>
+    <tr><td>Mobile source refactor</td><td>PARTIAL</td><td>Feature packages and project filter test added. Automated execution requires Android SDK configuration.</td></tr>
+  </table>
+
+  <h2>Issues Found</h2>
+  <table>
+    <tr><th>Issue</th><th>Impact</th><th>Status</th></tr>
+    <tr><td>Maven and Gradle wrapper scripts were not executable.</td><td>Initial commands failed with permission denied.</td><td>Worked around by running wrappers through <code>sh</code>.</td></tr>
+    <tr><td>Web dependencies were not installed.</td><td><code>vite</code> command was missing.</td><td>Resolved by running <code>npm ci</code>.</td></tr>
+    <tr><td>Mockito inline mock maker could not self-attach to the current JDK.</td><td>Backend tests initially failed before executing assertions.</td><td>Resolved by configuring Mockito subclass mock maker in test resources.</td></tr>
+    <tr><td>Mobile Android SDK is not configured.</td><td>Android unit tests cannot run on this machine.</td><td>Documented as environment blocker; configure <code>ANDROID_HOME</code> or <code>mobile/local.properties</code>.</td></tr>
+  </table>
+
+  <h2>Fixes Applied</h2>
+  <ul>
+    <li>Updated backend package declarations and imports after feature moves.</li>
+    <li>Split web API functions into auth, users, and projects feature APIs.</li>
+    <li>Extracted web project presentation helpers and mobile project filtering helper for automated testing.</li>
+    <li>Added backend, web, and mobile unit test files.</li>
+    <li>Added root <code>.gitignore</code> entries for generated build/dependency directories.</li>
+  </ul>
+
+  <h2>Conclusion</h2>
+  <p>The backend and web applications passed automated regression checks after the vertical slice refactor. Mobile was refactored and covered by a new unit test, but the Android test task is blocked until an Android SDK is configured locally.</p>
+</body>
+</html>

@@ -1,0 +1,7 @@
+backend/target/
+web/node_modules/
+web/dist/
+mobile/.gradle/
+mobile/build/
+mobile/app/build/
+mobile/local.properties
